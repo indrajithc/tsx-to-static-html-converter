@@ -1,0 +1,16 @@
+{
+  "name": "tsx-zip-renderer",
+  "type": "module",
+  "scripts": {
+    "build": "tsx build.ts"
+  },
+  "dependencies": {
+    "extract-zip": "^2.0.1",
+    "hono": "^4.2.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.23.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.9.3"
+  }
+}
