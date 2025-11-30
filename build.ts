@@ -83,12 +83,22 @@ async function renderAll() {
 
 (async () => {
   try {
+    console.time("DOWNLOAD");
     await downloadZip();
-    await extractZip();
+    console.timeEnd("DOWNLOAD");
 
+    console.time("EXTRACT");
+    await extractZip();
+    console.timeEnd("EXTRACT");
+
+    console.time("BUILD");
     const tsxFiles = findTsx(inputDir);
     await compile(tsxFiles);
+    console.timeEnd("BUILD");
+
+    console.time("RENDER");
     await renderAll();
+    console.timeEnd("RENDER");
 
     console.log("🎉 Build completed successfully!");
   } catch (err) {
